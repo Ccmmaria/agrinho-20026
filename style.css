@@ -1,0 +1,140 @@
+/* Variáveis de Cores (Tema Padrão - Agro) */
+:root {
+    --bg-principal: #f4f7f5;
+    --bg-card: #ffffff;
+    --texto-principal: #2c3e50;
+    --texto-secundario: #555555;
+    --primaria: #27ae60; /* Verde Agro */
+    --primaria-hover: #219653;
+    --destaque: #f39c12; /* Ouro/Sol */
+    --barra-acessibilidade: #eef2f3;
+}
+
+/* Variáveis para Alto Contraste */
+[data-theme="alto-contraste"] {
+    --bg-principal: #000000;
+    --bg-card: #121212;
+    --texto-principal: #ffffff;
+    --texto-secundario: #ffff00; /* Amarelo para destaque no preto */
+    --primaria: #00ff00; /* Verde neon para visibilidade */
+    --primaria-hover: #00ffcc;
+    --destaque: #ffff00;
+    --barra-acessibilidade: #1a1a1a;
+}
+
+/* Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+/* Barra de Acessibilidade */
+.barra-acessibilidade {
+    background-color: var(--barra-acessibilidade);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-bottom: 2px solid var(--primaria);
+}
+
+.btn-acessibilidade {
+    background-color: var(--bg-card);
+    color: var(--texto-principal);
+    border: 1px solid var(--texto-principal);
+    padding: 5px 12px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.btn-acessibilidade:hover, .btn-acessibilidade:focus {
+    background-color: var(--primaria);
+    color: white;
+    outline: 2px solid var(--destaque);
+}
+
+/* Cabeçalho */
+header {
+    background-color: var(--bg-card);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+header h1 {
+    color: var(--primaria);
+    font-size: 2.5rem;
+}
+
+/* Banner Principal */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+[data-theme="alto-contraste"] .hero {
+    background: #121212;
+    border-bottom: 3px dashed var(--primaria);
+}
+
+[data-theme="alto-contraste"] .hero h2 {
+    color: var(--texto-secundario);
+}
+
+/* Conteúdo Principal */
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-top: 5px solid var(--primaria);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: var(--primaria);
+}
+
+.card p {
+    color: var(--texto-secundario);
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--bg-card);
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    border-top: 1px solid var(--barra-acessibilidade);
+}

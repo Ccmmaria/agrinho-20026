@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte - O Futuro do Campo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="barra-acessibilidade" aria-label="Ferramentas de Acessibilidade">
+        <button class="btn-acessibilidade" onclick="alterarFonte(1)" aria-label="Aumentar texto">A+</button>
+        <button class="btn-acessibilidade" onclick="alterarFonte(-1)" aria-label="Diminuir texto">A-</button>
+        <button class="btn-acessibilidade" onclick="alternarContraste()" aria-label="Alternar alto contraste">Alternar Contraste</button>
+    </section>
+
+    <header>
+        <h1>Agro Forte</h1>
+        <p>Inovação, tecnologia e sustentabilidade no campo</p>
+    </header>
+
+    <section class="hero">
+        <h2>A Força da Nossa Terra</h2>
+        <p>Alimentando o mundo com responsabilidade e tecnologia de ponta.</p>
+    </section>
+
+    <main>
+        <h2>Nossos Pilares</h2>
+        
+        <div class="grid-cards">
+            <article class="card">
+                <h3>Agricultura de Precisão</h3>
+                <p>Utilização de drones, sensores e inteligência artificial para monitorar a lavoura e maximizar a produção de forma sustentável.</p>
+            </article>
+
+            <article class="card">
+                <h3>Sustentabilidade</h3>
+                <p>Práticas agrícolas que respeitam o meio ambiente, preservando os recursos naturais para as próximas gerações.</p>
+            </article>
+
+            <article class="card">
+                <h3>Gestão Inteligente</h3>
+                <p>Sistemas integrados para o controle financeiro, logístico e produtivo, garantindo a solidez do negócio rural.</p>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Agro Forte. Projeto focado em Acessibilidade Web.</p>
+    </footer>
+
+    <script>
+        function alternarContraste() {
+            const body = document.body;
+            if (body.hasAttribute('data-theme')) {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('tema', 'padrao');
+            } else {
+                body.setAttribute('data-theme', 'alto-contraste');
+                localStorage.setItem('tema', 'alto-contraste');
+            }
+        }
+
+        let tamanhoAtual = 100;
+        function alterarFonte(direcao) {
+            const html = document.documentElement;
+            tamanhoAtual += (direcao * 10);
+            
+            if (tamanhoAtual >= 80 && tamanhoAtual <= 150) {
+                html.style.fontSize = tamanhoAtual + '%';
+            } else {
+                tamanhoAtual -= (direcao * 10);
+            }
+        }
+
+        window.onload = function() {
+            const temaSalvo = localStorage.getItem('tema');
+            if (temaSalvo === 'alto-contraste') {
+                document.body.setAttribute('data-theme', 'alto-contraste');
+            }
+        };
+    </script>
+</body>
+</html>
