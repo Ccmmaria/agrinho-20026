@@ -3,82 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agro Forte - O Futuro do Campo</title>
+    <title>AgroForte - Painel de Controle</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <section class="barra-acessibilidade" aria-label="Ferramentas de Acessibilidade">
-        <button class="btn-acessibilidade" onclick="alterarFonte(1)" aria-label="Aumentar texto">A+</button>
-        <button class="btn-acessibilidade" onclick="alterarFonte(-1)" aria-label="Diminuir texto">A-</button>
-        <button class="btn-acessibilidade" onclick="alternarContraste()" aria-label="Alternar alto contraste">Alternar Contraste</button>
-    </section>
+    <nav class="accessibility-bar" aria-label="Ferramentas de Acessibilidade">
+        <button class="acc-btn" onclick="alterarFonte(1)" aria-label="Aumentar texto">A+</button>
+        <button class="acc-btn" onclick="alterarFonte(-1)" aria-label="Diminuir texto">A-</button>
+        <button class="acc-btn" id="contrast-toggle" onclick="alternarContraste()" aria-label="Alternar Alto Contraste">Contraste</button>
+    </nav>
 
-    <header>
-        <h1>Agro Forte</h1>
-        <p>Inovação, tecnologia e sustentabilidade no campo</p>
-    </header>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>AgroForte</h2>
+                <span>Tecnologia no Campo</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active" aria-current="page">Visão Geral</a>
+                <a href="#">Dispositivos IoT</a>
+                <a href="#">Relatórios</a>
+                <a href="#">Configurações</a>
+            </nav>
+        </aside>
 
-    <section class="hero">
-        <h2>A Força da Nossa Terra</h2>
-        <p>Alimentando o mundo com responsabilidade e tecnologia de ponta.</p>
-    </section>
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Painel de Monitoramento</h1>
+                <p>Status em tempo real das suas propriedades</p>
+            </header>
 
-    <main>
-        <h2>Nossos Pilares</h2>
-        
-        <div class="grid-cards">
-            <article class="card">
-                <h3>Agricultura de Precisão</h3>
-                <p>Utilização de drones, sensores e inteligência artificial para monitorar a lavoura e maximizar a produção de forma sustentável.</p>
-            </article>
+            <section class="metrics-grid" aria-label="Métricas Principais">
+                <div class="metric-card">
+                    <h3>Umidade do Solo</h3>
+                    <p class="metric-value">68%</p>
+                    <span class="metric-status status-good">Ideal</span>
+                </div>
+                <div class="metric-card">
+                    <h3>Temperatura Média</h3>
+                    <p class="metric-value">26.5°C</p>
+                    <span class="metric-status status-good">Estável</span>
+                </div>
+                <div class="metric-card">
+                    <h3>Nível do Reservatório</h3>
+                    <p class="metric-value">42%</p>
+                    <span class="metric-status status-alert">Atenção</span>
+                </div>
+            </section>
 
-            <article class="card">
-                <h3>Sustentabilidade</h3>
-                <p>Práticas agrícolas que respeitam o meio ambiente, preservando os recursos naturais para as próximas gerações.</p>
-            </article>
+            <section class="alerts-section">
+                <h2>Alertas Recentes</h2>
+                <div class="alert-item alert-warning" role="alert">
+                    <strong>Setor Norte:</strong> Irrigação automática recomendada para as próximas 2 horas.
+                </div>
+            </section>
+        </main>
+    </div>
 
-            <article class="card">
-                <h3>Gestão Inteligente</h3>
-                <p>Sistemas integrados para o controle financeiro, logístico e produtivo, garantindo a solidez do negócio rural.</p>
-            </article>
-        </div>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Agro Forte. Projeto focado em Acessibilidade Web.</p>
-    </footer>
-
-    <script>
-        function alternarContraste() {
-            const body = document.body;
-            if (body.hasAttribute('data-theme')) {
-                body.removeAttribute('data-theme');
-                localStorage.setItem('tema', 'padrao');
-            } else {
-                body.setAttribute('data-theme', 'alto-contraste');
-                localStorage.setItem('tema', 'alto-contraste');
-            }
-        }
-
-        let tamanhoAtual = 100;
-        function alterarFonte(direcao) {
-            const html = document.documentElement;
-            tamanhoAtual += (direcao * 10);
-            
-            if (tamanhoAtual >= 80 && tamanhoAtual <= 150) {
-                html.style.fontSize = tamanhoAtual + '%';
-            } else {
-                tamanhoAtual -= (direcao * 10);
-            }
-        }
-
-        window.onload = function() {
-            const temaSalvo = localStorage.getItem('tema');
-            if (temaSalvo === 'alto-contraste') {
-                document.body.setAttribute('data-theme', 'alto-contraste');
-            }
-        };
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
