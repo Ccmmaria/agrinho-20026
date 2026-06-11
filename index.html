@@ -3,64 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroForte - Painel de Controle</title>
+    <title>Agro Forte, Futuro Sustentável</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 
-    <nav class="accessibility-bar" aria-label="Ferramentas de Acessibilidade">
-        <button class="acc-btn" onclick="alterarFonte(1)" aria-label="Aumentar texto">A+</button>
-        <button class="acc-btn" onclick="alterarFonte(-1)" aria-label="Diminuir texto">A-</button>
-        <button class="acc-btn" id="contrast-toggle" onclick="alternarContraste()" aria-label="Alternar Alto Contraste">Contraste</button>
-    </nav>
-
-    <div class="dashboard-container">
-        <aside class="sidebar">
+    <header>
+        <div class="container navbar">
             <div class="logo">
-                <h2>AgroForte</h2>
-                <span>Tecnologia no Campo</span>
+                <i class="fa-solid fa-leaf"></i> <span>AgroForte</span>
             </div>
-            <nav class="sidebar-nav">
-                <a href="#" class="active" aria-current="page">Visão Geral</a>
-                <a href="#">Dispositivos IoT</a>
-                <a href="#">Relatórios</a>
-                <a href="#">Configurações</a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#pilares">Pilares</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#contato" class="btn-nav">Contato</a></li>
+                </ul>
             </nav>
-        </aside>
+        </div>
+    </header>
 
-        <main class="main-content">
-            <header class="main-header">
-                <h1>Painel de Monitoramento</h1>
-                <p>Status em tempo real das suas propriedades</p>
-            </header>
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p>Unindo a potência da produção no campo com o respeito ao meio ambiente. A tecnologia e a terra trabalhando juntas para alimentar o amanhã.</p>
+            <a href="#pilares" class="btn-principal">Conheça Nossas Práticas</a>
+        </div>
+    </section>
 
-            <section class="metrics-grid" aria-label="Métricas Principais">
-                <div class="metric-card">
-                    <h3>Umidade do Solo</h3>
-                    <p class="metric-value">68%</p>
-                    <span class="metric-status status-good">Ideal</span>
+    <section id="pilares" class="pilares">
+        <div class="container">
+            <h2>Como Construímos o Futuro</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h3>Tecnologia Verde</h3>
+                    <p>Uso de inteligência artificial e drones para otimizar o plantio, reduzindo o desperdício de água e insumos.</p>
                 </div>
-                <div class="metric-card">
-                    <h3>Temperatura Média</h3>
-                    <p class="metric-value">26.5°C</p>
-                    <span class="metric-status status-good">Estável</span>
+                <div class="card">
+                    <i class="fa-solid fa-solar-panel"></i>
+                    <h3>Energia Limpa</h3>
+                    <p>Fazendas movidas a energia solar e biomassa, diminuindo drasticamente a pegada de carbono do setor.</p>
                 </div>
-                <div class="metric-card">
-                    <h3>Nível do Reservatório</h3>
-                    <p class="metric-value">42%</p>
-                    <span class="metric-status status-alert">Atenção</span>
+                <div class="card">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <h3>Preservação ativa</h3>
+                    <p>Manejo de solo responsável, rotação de culturas e respeito absoluto às áreas de reserva legal.</p>
                 </div>
-            </section>
+            </div>
+        </div>
+    </section>
 
-            <section class="alerts-section">
-                <h2>Alertas Recentes</h2>
-                <div class="alert-item alert-warning" role="alert">
-                    <strong>Setor Norte:</strong> Irrigação automática recomendada para as próximas 2 horas.
-                </div>
-            </section>
-        </main>
-    </div>
+    <section id="sobre" class="sobre">
+        <div class="container sobre-conteudo">
+            <div class="sobre-texto">
+                <h2>A Força que Alimenta, o Cuidado que Preserva</h2>
+                <p>O agronegócio moderno não escolhe entre produzir ou proteger: ele faz os dois. Acreditamos que a verdadeira produtividade nasce do equilíbrio.</p>
+                <p>Nossa missão é impulsionar a agricultura brasileira através de soluções que garantam a segurança alimentar do planeta, sem comprometer as próximas gerações.</p>
+            </div>
+        </div>
+    </section>
 
-    <script src="script.js"></script>
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 AgroForte Sustentável. Cultivando um amanhã melhor.</p>
+        </div>
+    </footer>
+
 </body>
 </html>
